@@ -1,0 +1,36 @@
+<div class="list-container">
+  <h2>Liste des Médecins Enregistrés</h2>
+  
+  <p *ngIf="listeMedecins.length === 0">Aucun médecin enregistré pour le moment.</p>
+
+  <table *ngIf="listeMedecins.length > 0" border="1" style="border-collapse: collapse; width: 100%; text-align: left;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Matricule</th>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Sexe</th>
+        <th>Spécialité</th>
+        <th>Téléphone</th>
+        <th>Email</th>
+        <th>Expérience</th>
+        <th>Disponibilité</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let m of listeMedecins">
+        <td>{{ m.id }}</td>
+        <td>{{ m.matricule }}</td>
+        <td>{{ m.nom }}</td>
+        <td>{{ m.prenom }}</td>
+        <td>{{ m.sexe }}</td>
+        <td>{{ m.specialite }}</td>
+        <td>{{ m.telephone }}</td>
+        <td>{{ m.email }}</td>
+        <td>{{ m.experience }} ans</td>
+        <td>{{ m.disponibilite ? 'Disponible' : 'Non disponible' }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
